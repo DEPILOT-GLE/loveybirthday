@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mummie Sarah 🌹 — From DEPILOT with Infinite Love</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap');
+
+        :root {
+            --primary-accent: #fbc2eb;
+            --heart-pink: #ff477e;
+            --gold: #f7d16e;
+            --soft-white: #f8faff;
+            --gradient-bg: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
+            --container-bg: rgba(27, 38, 59, 0.80);
+            --text-color: #e0e1dd;
+            --nav-bg: rgba(13, 27, 42, 0.92);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gradient-bg);
+            background-attachment: fixed;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== FLOATING PETALS / STARS ===== */
+        .petals-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -40px;
+            font-size: 20px;
+            animation: fallDown linear infinite;
+            opacity: 0.85;
+        }
+
+        @keyframes fallDown {
+            0%   { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
+
+        /* ===== TOP NAV ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(251, 194, 235, 0.2);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+        }
+
+        nav a {
+            color: var(--primary-accent);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 16px;
+            border-radius: 40px;
+            border: 1.5px solid rgba(251,194,235,0.3);
+            transition: all 0.35s ease;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        nav a:hover, nav a.active {
+            background: linear-gradient(135deg, #ff477e, #fbc2eb);
+            color: #0d1b2a;
+            border-color: transparent;
+            box-shadow: 0 4px 18px rgba(255,71,126,0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            padding-top: 85px;
+            min-height: 100vh;
+            animation: pageReveal 0.9s cubic-bezier(0.23,1,0.32,1) forwards;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes pageReveal {
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto 60px;
+            padding: 50px 50px 40px;
+            border-radius: 24px;
+            background: var(--container-bg);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 12px 50px rgba(0,0,0,0.55);
+            text-align: center;
+            border: 1px solid rgba(119,141,169,0.3);
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-accent);
+            font-size: clamp(28px, 5vw, 48px);
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+            line-height: 1.25;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-accent);
+            font-size: clamp(22px, 4vw, 34px);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 50%;
+            transform: translateX(-50%);
+            width: 60%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--heart-pink), transparent);
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.9;
+            margin: 22px 0;
+            color: var(--soft-white);
+            opacity: 0;
+            transform: translateY(22px);
+            transition: all 1.1s cubic-bezier(0.23,1,0.32,1);
+        }
+
+        p.show { opacity: 1; transform: translateY(0); }
+
+        .subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(24px, 4vw, 42px);
+            color: var(--gold);
+            margin: 0 0 30px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            opacity: 0;
+            animation: glow 2s ease 0.5s forwards;
+        }
+
+        @keyframes glow {
+            0%   { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== HEART / PULSE ===== */
+        .heart {
+            display: inline-block;
+            color: var(--heart-pink);
+            animation: pulse 1.6s infinite, floatY 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ===== COUNTDOWN ===== */
+        #countdown-section {
+            margin: 36px 0 20px;
+        }
+
+        .countdown-label {
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary-accent);
+            opacity: 0.75;
+            margin-bottom: 14px;
+        }
+
+        .countdown-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-box {
+            background: rgba(251,194,235,0.1);
+            border: 1.5px solid rgba(251,194,235,0.3);
+            border-radius: 16px;
+            padding: 16px 22px;
+            min-width: 80px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(255,71,126,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-box:hover { transform: scale(1.08); }
+
+        .countdown-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            color: var(--heart-pink);
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(255,71,126,0.5);
+        }
+
+        .countdown-unit {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary-accent);
+            opacity: 0.7;
+            margin-top: 6px;
+        }
+
+        .birthday-banner {
+            display: none;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 4vw, 38px);
+            color: var(--gold);
+            text-align: center;
+            padding: 18px 10px;
+            margin: 10px 0;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 10px rgba(247,209,110,0.5); }
+            50% { text-shadow: 0 0 30px rgba(247,209,110,1), 0 0 60px rgba(255,71,126,0.6); }
+        }
+
+        /* ===== PHASE CONTENT (2-col) ===== */
+        .phase-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 36px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .phase-content.reverse { flex-direction: row-reverse; }
+
+        .phase-text { flex: 1; }
+
+        .phase-image-container {
+            flex: 1;
+            max-width: 44%;
+        }
+
+        .phase-image {
+            width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.55);
+            opacity: 0;
+            transform: scale(0.9) rotate(-3deg);
+            transition: all 1.4s cubic-bezier(0.23,1,0.32,1);
+            object-fit: cover;
+            border: 3px solid rgba(251,194,235,0.2);
+        }
+
+        .phase-image.show {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        .phase-image:hover {
+            transform: scale(1.04) rotate(1.5deg);
+            box-shadow: 0 22px 50px rgba(251,194,235,0.35);
+            border-color: rgba(251,194,235,0.7);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 17px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ff477e, #fbc2eb);
+            color: #0d1b2a;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 36px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 28px rgba(255,71,126,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: rgba(255,255,255,0.25);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 18px 40px rgba(255,71,126,0.6);
+            color: #0d1b2a;
+        }
+
+        .btn:hover::after { left: 100%; opacity: 1; }
+        .btn:active { transform: translateY(2px); }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(251,194,235,0.6), transparent);
+            border-radius: 2px;
+            margin: 44px auto;
+            width: 80%;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+        }
+
+        .divider.show { opacity: 1; }
+
+        /* ===== SIGNATURE ===== */
+        .signature {
+            margin-top: 50px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(28px, 4vw, 46px);
+            color: var(--primary-accent);
+            text-align: center;
+            perspective: 600px;
+            opacity: 0;
+            transition: opacity 2.5s ease-in;
+            line-height: 1.5;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .signature.show { opacity: 1; }
+
+        /* ===== COMFORT CARDS ===== */
+        .comfort-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .comfort-card {
+            background: rgba(255,71,126,0.06);
+            border: 1.5px solid rgba(251,194,235,0.25);
+            border-radius: 18px;
+            padding: 26px 22px;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(28px);
+        }
+
+        .comfort-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .comfort-card:hover {
+            background: rgba(255,71,126,0.12);
+            border-color: rgba(251,194,235,0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(255,71,126,0.2);
+        }
+
+        .card-icon { font-size: 32px; margin-bottom: 12px; }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--primary-accent);
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--soft-white);
+            opacity: 1;
+            transform: none;
+            transition: none;
+            margin: 0;
+        }
+
+        /* ===== TRAITS STRIP ===== */
+        .traits-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 30px 0;
+        }
+
+        .trait-tag {
+            padding: 8px 20px;
+            background: rgba(251,194,235,0.1);
+            border: 1.5px solid rgba(251,194,235,0.35);
+            border-radius: 40px;
+            font-size: 14px;
+            color: var(--primary-accent);
+            letter-spacing: 0.5px;
+            transition: all 0.35s ease;
+            animation: tagFloat 3s ease-in-out infinite;
+        }
+
+        .trait-tag:nth-child(odd)  { animation-delay: 0s; }
+        .trait-tag:nth-child(even) { animation-delay: 1.5s; }
+
+        @keyframes tagFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .trait-tag:hover {
+            background: linear-gradient(135deg, #ff477e, #fbc2eb);
+            color: #0d1b2a;
+            border-color: transparent;
+            box-shadow: 0 6px 20px rgba(255,71,126,0.4);
+        }
+
+        /* ===== HERO INTRO ===== */
+        .hero-icon {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 10px;
+            animation: heroFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(255,71,126,0.6));
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-14px) scale(1.08); }
+        }
+
+        /* ===== SPARKLE ROW ===== */
+        .sparkle-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            font-size: 26px;
+            margin: 20px 0;
+        }
+
+        .sparkle-row span {
+            display: inline-block;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .sparkle-row span:nth-child(1) { animation-delay: 0s; }
+        .sparkle-row span:nth-child(2) { animation-delay: 0.3s; }
+        .sparkle-row span:nth-child(3) { animation-delay: 0.6s; }
+        .sparkle-row span:nth-child(4) { animation-delay: 0.9s; }
+        .sparkle-row span:nth-child(5) { animation-delay: 1.2s; }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+            50% { transform: scale(1.4) rotate(20deg); opacity: 1; filter: drop-shadow(0 0 8px var(--heart-pink)); }
+        }
+
+        /* ===== QUOTE BOX ===== */
+        .quote-box {
+            background: rgba(251,194,235,0.07);
+            border-left: 4px solid var(--heart-pink);
+            border-radius: 0 14px 14px 0;
+            padding: 22px 28px;
+            margin: 28px 0;
+            text-align: left;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--primary-accent);
+            line-height: 1.8;
+            box-shadow: inset 0 0 20px rgba(255,71,126,0.05);
+        }
+
+        /* ===== SUCCESS STARS ===== */
+        .success-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+            margin: 26px 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: rgba(251,194,235,0.06);
+            border: 1px solid rgba(251,194,235,0.2);
+            border-radius: 14px;
+            padding: 20px 22px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 1s cubic-bezier(0.23,1,0.32,1);
+        }
+
+        .step-item.show { opacity: 1; transform: translateX(0); }
+
+        .step-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+
+        .step-body { display: flex; flex-direction: column; }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: var(--primary-accent);
+            margin-bottom: 6px;
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--soft-white);
+            line-height: 1.7;
+            opacity: 1;
+            transform: none;
+            transition: none;
+            margin: 0;
+        }
+
+        /* ===== HERO PHOTO STRIP ===== */
+        .hero-strip {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 36px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card {
+            position: relative;
+            width: 220px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 16px 45px rgba(0,0,0,0.6);
+            border: 3px solid rgba(251,194,235,0.0);
+            opacity: 0;
+            transform: translateY(35px) scale(0.92);
+            transition: border-color 0.5s ease;
+        }
+
+        .hero-card.appear {
+            animation: heroCardIn 0.7s cubic-bezier(0.23,1,0.32,1) forwards;
+        }
+
+        .hero-card.appear:nth-child(1) { animation-delay: 0.1s; border-color: rgba(251,194,235,0.5); }
+        .hero-card.appear:nth-child(2) { animation-delay: 0.35s; border-color: rgba(247,209,110,0.5); }
+        .hero-card.appear:nth-child(3) { animation-delay: 0.6s; border-color: rgba(255,71,126,0.5); }
+
+        @keyframes heroCardIn {
+            0%   { opacity: 0; transform: translateY(35px) scale(0.92); }
+            60%  { transform: translateY(-6px) scale(1.02); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .hero-card:hover img { transform: scale(1.06); }
+
+        .hero-card-label {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(13,27,42,0.92), transparent);
+            padding: 22px 12px 10px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 22px;
+            color: var(--primary-accent);
+            text-align: center;
+        }
+
+        .hero-card:hover {
+            box-shadow: 0 24px 60px rgba(255,71,126,0.45);
+            transform: translateY(-6px);
+        }
+
+        /* ===== MEMORIES GALLERY ===== */
+        .memories-intro {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        /* Filmstrip ticker */
+        .filmstrip-wrapper {
+            width: 100%;
+            overflow: hidden;
+            margin: 30px 0 10px;
+            position: relative;
+        }
+
+        .filmstrip-wrapper::before,
+        .filmstrip-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 80px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .filmstrip-wrapper::before { left: 0; background: linear-gradient(to right, #0d1b2a, transparent); }
+        .filmstrip-wrapper::after  { right: 0; background: linear-gradient(to left, #0d1b2a, transparent); }
+
+        .filmstrip {
+            display: flex;
+            gap: 0;
+            width: max-content;
+            animation: scrollFilm 28s linear infinite;
+        }
+
+        .filmstrip:hover { animation-play-state: paused; }
+
+        @keyframes scrollFilm {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .film-frame {
+            width: 220px;
+            height: 270px;
+            flex-shrink: 0;
+            margin: 0 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 4px solid rgba(251,194,235,0.25);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .film-frame:hover {
+            transform: scale(1.07) translateY(-8px);
+            box-shadow: 0 20px 45px rgba(255,71,126,0.45);
+            border-color: rgba(251,194,235,0.7);
+        }
+
+        .film-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .film-frame:hover img { transform: scale(1.08); }
+
+        .film-caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(13,27,42,0.92), transparent);
+            color: var(--primary-accent);
+            font-size: 12px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 18px;
+            padding: 16px 10px 10px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .film-frame:hover .film-caption { transform: translateY(0); }
+
+        /* Polaroid grid */
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin: 40px 0;
+            perspective: 1000px;
+        }
+
+        .polaroid {
+            background: #fff;
+            border-radius: 4px;
+            padding: 10px 10px 42px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: rotate(var(--rot, 0deg)) translateY(40px) scale(0.9);
+            transition: all 1s cubic-bezier(0.23,1,0.32,1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .polaroid.show {
+            opacity: 1;
+            transform: rotate(var(--rot, 0deg)) translateY(0) scale(1);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) translateY(-12px) scale(1.06) !important;
+            box-shadow: 0 24px 55px rgba(255,71,126,0.4), 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .polaroid-caption {
+            text-align: center;
+            margin-top: 8px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 20px;
+            color: #1b263b;
+            line-height: 1.4;
+        }
+
+        /* heart stamp on polaroid */
+        .polaroid::after {
+            content: '💖';
+            position: absolute;
+            top: -14px; right: -10px;
+            font-size: 22px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .polaroid:hover::after { opacity: 1; }
+
+        /* Memories title stamp */
+        .mem-stamp {
+            display: inline-block;
+            border: 3px solid rgba(251,194,235,0.4);
+            border-radius: 8px;
+            padding: 6px 18px;
+            color: var(--primary-accent);
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            animation: stampPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes stampPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251,194,235,0.2); }
+            50% { box-shadow: 0 0 0 12px rgba(251,194,235,0); }
+        }
+
+        /* Slideshow */
+        .slideshow-wrap {
+            position: relative;
+            max-width: 560px;
+            margin: 40px auto;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            border: 3px solid rgba(251,194,235,0.3);
+        }
+
+        .slide {
+            display: none;
+            animation: slideFadeIn 0.9s ease forwards;
+        }
+
+        .slide.active-slide { display: block; }
+
+        @keyframes slideFadeIn {
+            from { opacity: 0; transform: scale(1.04); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .slide img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(13,27,42,0.95) 0%, transparent 100%);
+            padding: 28px 24px 18px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 17px;
+            color: var(--primary-accent);
+            text-align: center;
+        }
+
+        .slide-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .slide-btn {
+            background: rgba(251,194,235,0.12);
+            border: 1.5px solid rgba(251,194,235,0.35);
+            border-radius: 50%;
+            width: 44px; height: 44px;
+            font-size: 20px;
+            color: var(--primary-accent);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .slide-btn:hover {
+            background: var(--heart-pink);
+            color: #fff;
+            border-color: var(--heart-pink);
+            transform: scale(1.1);
+        }
+
+        .slide-dots {
+            display: flex; gap: 8px;
+        }
+
+        .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(251,194,235,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--heart-pink);
+            transform: scale(1.3);
+            box-shadow: 0 0 8px rgba(255,71,126,0.5);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 720px) {
+            .container { padding: 32px 20px; }
+
+            .phase-content, .phase-content.reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .phase-image-container { max-width: 90%; }
+
+            p { text-align: center; font-size: 16px; }
+
+            nav a { font-size: 11px; padding: 6px 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Petals -->
+    <div class="petals-layer" id="petals"></div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <a href="#" onclick="showPage('page1')" class="active" id="nav1">🏠 Home</a>
+        <a href="#" onclick="showPage('page2')" id="nav2">🎂 Birthday</a>
+        <a href="#" onclick="showPage('page3')" id="nav3">🌸 Comfort</a>
+        <a href="#" onclick="showPage('page4')" id="nav4">✨ Her Essence</a>
+        <a href="#" onclick="showPage('page5')" id="nav5">⭐ Her Success</a>
+        <a href="#" onclick="showPage('page6')" id="nav6">💌 My Promise</a>
+        <a href="#" onclick="showPage('page7')" id="nav7">📸 Memories</a>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 1: HERO / LANDING -->
+    <!-- ============================================================ -->
+    <div class="page active" id="page1">
+        <div class="container">
+            <span class="hero-icon">🌹</span>
+            <h1>For My Mummie, My Happiness,<br>My Everything — Sarah</h1>
+            <div class="subtitle">A Love Letter Dressed As A Website</div>
+
+            <div class="sparkle-row">
+                <span>✨</span><span>🌸</span><span>💖</span><span>🌸</span><span>✨</span>
+            </div>
+
+            <p style="text-align:center; font-size:17px; opacity:1; transform:none; transition:none; color:var(--primary-accent); font-style:italic;">
+                From the depths of my most ardent and devoted heart, with every syllable drenched in
+                sincerity and reverence, I — <strong style="color:var(--gold)">DEPILOT</strong> —
+                present this humble digital sanctuary, crafted solely for the most luminous woman
+                my universe has ever had the privilege of knowing.
+            </p>
+
+            <div id="countdown-section">
+                <div class="countdown-label">⏳ Countdown to Her Magnificent Day — 13th March</div>
+                <div class="countdown-boxes" id="countdown-boxes">
+                    <div class="countdown-box"><div class="countdown-num" id="cd-days">--</div><div class="countdown-unit">Days</div></div>
+                    <div class="countdown-box"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-unit">Hours</div></div>
+                    <div class="countdown-box"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-unit">Minutes</div></div>
+                    <div class="countdown-box"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-unit">Seconds</div></div>
+                </div>
+                <div class="birthday-banner" id="birthday-banner">
+                    🎉 THE DAY IS HERE! HAPPY BIRTHDAY, MUMMIE SARAH! 🎉
+                </div>
+            </div>
+
+            <div class="divider show"></div>
+
+            <!-- HERO PHOTO STRIP — 3 Professional Photos appear fast -->
+            <div class="hero-strip" id="hero-strip">
+                <div class="hero-card">
+                    <img src="sarah-pro1.jpg" alt="Sarah with Roses — Studio"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/220x300/1b263b/fbc2eb?text=Sarah';">
+                    <div class="hero-card-label">My Beautiful Mummie 🌹</div>
+                </div>
+                <div class="hero-card">
+                    <img src="sarah-pro2.jpg" alt="Sarah in Orange — Studio"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/220x300/1b263b/fbc2eb?text=Sarah';">
+                    <div class="hero-card-label">Radiant Queen ✨</div>
+                </div>
+                <div class="hero-card">
+                    <img src="sarah-pro3.jpg" alt="Sarah with Bouquet — Studio"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/220x300/1b263b/fbc2eb?text=Sarah';">
+                    <div class="hero-card-label">My Happiness 💕</div>
+                </div>
+            </div>
+
+            <div class="divider show"></div>
+
+            <div class="traits-strip">
+                <span class="trait-tag">My Mummie 💕</span>
+                <span class="trait-tag">My Best Friend 🤝</span>
+                <span class="trait-tag">My Happiness ☀️</span>
+                <span class="trait-tag">My Confidante 🔮</span>
+                <span class="trait-tag">My Serenity 🌸</span>
+                <span class="trait-tag">My Muse 🎶</span>
+                <span class="trait-tag">Born: 13 March 🎂</span>
+            </div>
+
+            <div class="divider show"></div>
+
+            <h2>An Introduction From DEPILOT 🖊️</h2>
+            <div class="quote-box">
+                "There are souls that waltz into your existence and permanently recalibrate the very
+                coordinates of your heart. Sarah is not merely a person in my life — she is the
+                <em>atmosphere</em> I breathe, the <em>cadence</em> of my most tranquil thoughts,
+                and the ceaseless warmth that makes even the bleakest of days feel extravagantly golden.
+                This website is not enough. No language is enough. But it is every ounce of my adoration
+                poured into pixels for the woman who has become my entire world."
+                <br><br>— <strong style="color:var(--gold);">DEPILOT</strong>
+            </div>
+
+            <button class="btn" onclick="showPage('page2')">Enter Her World 💖</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 2: HAPPY BIRTHDAY -->
+    <!-- ============================================================ -->
+    <div class="page" id="page2">
+        <div class="container">
+            <h1>Happy Birthday, My Radiant Queen 🎂🌹</h1>
+            <div class="subtitle">13th March — The Day Heaven Sent You</div>
+            <div class="sparkle-row"><span>🎂</span><span>🥂</span><span>🌹</span><span>🥂</span><span>🎂</span></div>
+
+            <div class="phase-content">
+                <div class="phase-image-container">
+                    <img src="sarah-pro1.jpg" alt="Sarah — Beautiful & Radiant" class="phase-image"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/1b263b/fbc2eb?text=Sarah+Beauty';">
+                </div>
+                <div class="phase-text">
+                    <p>Mummie Sarah, on this transcendently magnificent thirteenth day of March, I want the
+                    entire cosmos to pause and acknowledge the sheer miracle that is YOUR existence. The world
+                    did not merely gain a person on this day — it inherited an incomparable <em>phenomenon</em>.</p>
+
+                    <p>Another revolution around the sun, and yet your grace only deepens, your beauty only
+                    amplifies, and your spirit only ascends to even more breathtaking altitudes. You are not
+                    simply aging — you are <em>ripening into an epoch of your most magnificent self.</em></p>
+
+                    <p>From your very first breath on this planet, the universe declared something extraordinary
+                    into motion. And I, DEPILOT — your person, your devoted partner — am perpetually and
+                    profoundly grateful that the celestial coordinates of destiny saw fit to intertwine my
+                    existence with yours. 🌹</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="phase-content reverse">
+                <div class="phase-image-container">
+                    <img src="sarah-pro3.jpg" alt="Sarah — Love & Warmth" class="phase-image"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/1b263b/fbc2eb?text=Sarah+Love';">
+                </div>
+                <div class="phase-text">
+                    <p>Today is YOUR day, beloved. A day fashioned by the very hands of time exclusively
+                    for a woman of your extraordinary calibre. Seventeen constellations must have conspired,
+                    seventeen angels must have rejoiced, the moment you arrived and graced this imperfect
+                    world with your incomparable presence.</p>
+
+                    <p>May this birthday usher in seasons of unparalleled joy, prosperity so abundant it
+                    overwhelms your most ambitious imaginings, and love so encompassing that it leaves no
+                    corner of your magnificent heart unoccupied by warmth. You deserve every iridescent gift
+                    the universe holds in its vast possession. 💖</p>
+
+                    <p>Happy Birthday, Mummie. My very happiness — <em>literally you.</em> 🎂✨</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="quote-box" style="text-align:center;">
+                🎶 <em>"She didn't just turn a year older — she turned a year more glorious, a year more
+                intentional, a year more breathtakingly irreplaceable. And I will love her through every
+                single year that follows."</em> 🎶
+                <br><br>— <strong style="color:var(--gold);">DEPILOT</strong>
+            </div>
+
+            <button class="btn" onclick="showPage('page3')">Next — My Heart for You 🌸</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 3: COMFORT (PERIODS) -->
+    <!-- ============================================================ -->
+    <div class="page" id="page3">
+        <div class="container">
+            <h1>Mummie, I Feel Your Discomfort 🌸</h1>
+            <div class="subtitle">You Are Stronger Than Any Storm</div>
+            <div class="sparkle-row"><span>🌷</span><span>🫂</span><span>💗</span><span>🫂</span><span>🌷</span></div>
+
+            <p style="text-align:center; font-size:18px; margin-bottom: 30px;">
+                I know, my love. Your body is carrying something weighty right now — and it is doing
+                it on your birthday, of all splendid days. But know this, with every fibre of my
+                being: <strong style="color:var(--primary-accent);">I see you. I feel you. I am with you.</strong>
+            </p>
+
+            <div class="comfort-grid">
+                <div class="comfort-card">
+                    <div class="card-icon">🩺</div>
+                    <div class="card-title">Your Strength Astounds Me</div>
+                    <p class="card-text">The biological fortitude it takes to navigate what your body endures each month
+                    is nothing short of Herculean. You carry it with a quiet, resolute dignity that leaves me
+                    perpetually in awe. You are, without hyperbole, the <em>embodiment of strength.</em></p>
+                </div>
+
+                <div class="comfort-card">
+                    <div class="card-icon">🌡️</div>
+                    <div class="card-title">Your Discomfort Is Seen</div>
+                    <p class="card-text">Every cramp, every wave of exhaustion, every moment of discomfort you endure —
+                    I wish with every breath I could absorb it and spare you entirely. My sincerest concern wraps
+                    around you like the warmest, most protective embrace imaginable. Rest, Mummie. Rest. 🛌</p>
+                </div>
+
+                <div class="comfort-card">
+                    <div class="card-icon">💊</div>
+                    <div class="card-title">My Sincere Care Is Absolute</div>
+                    <p class="card-text">Drink your warm water. Take your medication. Wrap yourself in warmth.
+                    And know that the person who loves you most in this world is sending you nothing but the
+                    most tender, healing energy — straight from my chest to yours, across every single mile. 🌸</p>
+                </div>
+
+                <div class="comfort-card">
+                    <div class="card-icon">🌹</div>
+                    <div class="card-title">You're a Strong Woman</div>
+                    <p class="card-text">There is a peculiar, magnificent kind of strength that belongs only to women
+                    who rise, smile, and shine on their hardest days. That is YOU, Sarah. Unyielding. Resplendent.
+                    Unbreakably, radiantly, <em>gloriously strong.</em> 👑</p>
+                </div>
+
+                <div class="comfort-card">
+                    <div class="card-icon">🫂</div>
+                    <div class="card-title">Happy Birthday Anyway</div>
+                    <p class="card-text">Your birthday celebration remains magnificent, period or not. Nothing —
+                    absolutely nothing — diminishes the radiance of who you are today or the monumental love
+                    that surrounds you. Today is still gloriously yours. 🎂💖</p>
+                </div>
+
+                <div class="comfort-card">
+                    <div class="card-icon">☕</div>
+                    <div class="card-title">Let Me Heal You, Metaphorically</div>
+                    <p class="card-text">If I could be there right now, warm tea in hand, gentle hands on your back,
+                    soft words in your ear — I would be, in an instant. Consider this entire website my warmest
+                    virtual embrace, Mummie. You are so deeply, tenderly loved. 💕</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="quote-box" style="text-align:center;">
+                🌸 <em>"A woman who perseveres through her most gruelling days with elegance and grace
+                is not merely strong — she is <strong>extraordinary</strong>. And extraordinary, my
+                darling Mummie, is precisely what you are."</em> 🌸
+            </div>
+
+            <button class="btn" onclick="showPage('page4')">Her Essence — My Obsession ✨</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 4: HER ESSENCE — SMILE, SKIN, SCENT -->
+    <!-- ============================================================ -->
+    <div class="page" id="page4">
+        <div class="container">
+            <h1>Her Smile. Her Skin. Her Scent. ✨</h1>
+            <div class="subtitle">The Holy Trinity of My Undoing</div>
+            <div class="sparkle-row"><span>🌟</span><span>🌺</span><span>💫</span><span>🌺</span><span>🌟</span></div>
+
+            <div class="phase-content">
+                <div class="phase-image-container">
+                    <img src="sarah-caring.jpg" alt="Sarah — Her Radiance" class="phase-image"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/1b263b/fbc2eb?text=Sarah+Essence';">
+                </div>
+                <div class="phase-text">
+                    <p>Let me speak about your <strong style="color:var(--primary-accent);">smile</strong>, Mummie.
+                    When those lips curve upward and that incandescent light ignites behind your eyes, every
+                    rational thought I possess simply evaporates. Your smile is not a mere facial expression —
+                    it is a <em>cosmological event.</em> It rearranges things. It shifts atmospheres. It makes
+                    the world, however briefly, feel categorically safe and boundlessly beautiful. 😊</p>
+
+                    <p>There are thousands of beautiful people inhabiting this earth. And then there is
+                    <em>you</em> — a category unto yourself. Your smile holds a warmth that no sun has ever
+                    successfully replicated, a luminosity that renders every artificial light source obsolete
+                    in your magnificent presence. One glance from you dismantles my every carefully constructed
+                    composure. 💕</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="phase-content reverse">
+                <div class="phase-image-container">
+                    <img src="sarah-mem1.jpg" alt="Sarah — Radiant Smile at the Party" class="phase-image"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/1b263b/fbc2eb?text=Sarah+Glow';">
+                </div>
+                <div class="phase-text">
+                    <p>Your <strong style="color:var(--primary-accent);">skin</strong>, Sarah — I must speak
+                    of it with the reverence it so rightfully commands. It carries a luminosity that I have
+                    never witnessed replicated on any other human canvas. Smooth, radiant, resplendent — like
+                    the most refined and precious porcelain, kissed perpetually by a benevolent sun that
+                    favours you exclusively. 🌟</p>
+
+                    <p>To behold you is to understand, immediately and completely, why poets have spent entire
+                    literary careers attempting — and failing — to adequately encapsulate feminine beauty.
+                    You have made a personal mockery of every inadequate adjective language has ever produced.
+                    Your skin does not merely glow — it <em>emanates an otherworldly luminescence</em> that
+                    anchors my gaze and simply refuses to release it. ✨</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="phase-content">
+                <div class="phase-image-container">
+                    <img src="sarah-mem3.jpg" alt="Sarah — Floral Night Beauty" class="phase-image"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/1b263b/fbc2eb?text=Sarah+Aura';">
+                </div>
+                <div class="phase-text">
+                    <p>And your <strong style="color:var(--primary-accent);">scent</strong>, my Mummie —
+                    the singular fragrance that is unmistakably, irreducibly <em>you</em>. It colonises my
+                    every conscious thought with a tenderness that is simultaneously overwhelming and profoundly
+                    calming. Your smell is not merely a sensory detail — it is a <em>homecoming.</em> 🌸</p>
+
+                    <p>When your essence reaches me — whether a memory, a garment, or the sacred proximity of
+                    your presence — something ancient and incandescent awakens within me. It is a scent that
+                    has permanently imprinted itself upon my neurological architecture as <em>synonymous with
+                    peace, with longing, with love.</em> You occupy my thoughts, Mummie — not because you
+                    demand it, but because your very being makes every other thought feel wholly insufficient.
+                    💫</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="quote-box" style="text-align:center;">
+                💫 <em>"Her smile reconstructed my world. Her skin told me what divinity looks like.
+                Her scent became my favourite addiction — the one I never wish to recover from."</em> 💫
+                <br><br>— <strong style="color:var(--gold);">DEPILOT</strong>
+            </div>
+
+            <button class="btn" onclick="showPage('page5')">Her Future — My Belief ⭐</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 5: HER SUCCESS -->
+    <!-- ============================================================ -->
+    <div class="page" id="page5">
+        <div class="container">
+            <h1>I Believe In You Completely, Mummie ⭐</h1>
+            <div class="subtitle">Your Success Is Inevitable — I Count On It</div>
+            <div class="sparkle-row"><span>🏆</span><span>⭐</span><span>🔥</span><span>⭐</span><span>🏆</span></div>
+
+            <div class="phase-content">
+                <div class="phase-image-container">
+                    <img src="sarah-education.jpg" alt="Sarah — Her Ambition" class="phase-image"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/400x500/1b263b/fbc2eb?text=Sarah+Success';">
+                </div>
+                <div class="phase-text">
+                    <p>Mummie Sarah — I need you to hear this, to absorb it deeply into every cell of your
+                    magnificent being: your success is not a distant aspiration I <em>hope</em> for.
+                    It is an <em>inevitability</em> I <strong style="color:var(--primary-accent)">count on as
+                    absolute truth.</strong> I stake my faith in you the way the earth stakes its faith in
+                    the rising of the sun. Immovably. Unconditionally. Permanently. 🌟</p>
+
+                    <p>I have witnessed the ferocity of your intellect, the immensity of your discipline,
+                    the breathtaking breadth of your ambition — and I tell you with unshakeable conviction:
+                    the world has not yet <em>seen</em> what you are fully capable of. But I have. And I
+                    am completely, irrevocably in awe of the magnitude that awaits your revelation. ✨</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h2>Every Pillar of Her Greatness 🏛️</h2>
+
+            <div class="success-steps">
+
+                <div class="step-item">
+                    <div class="step-icon">🧠</div>
+                    <div class="step-body">
+                        <div class="step-title">Her Intellect — Sharp, Expansive & Formidable</div>
+                        <p class="step-desc">Your mind operates on frequencies of brilliance that most will
+                        never comprehend. You process, deduce, and innovate with a precision that is nothing
+                        short of extraordinary. That mind will carry you to altitudes that exceed every
+                        limitation the world has ever dared to suggest. I count on it completely.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">🔥</div>
+                    <div class="step-body">
+                        <div class="step-title">Her Resilience — Unbreakable & Awe-Inspiring</div>
+                        <p class="step-desc">Every adversity you have walked through has not diminished you —
+                        it has <em>refined</em> you into something more luminous, more formidable, more
+                        profoundly compelling than before. Your resilience is the architecture upon which
+                        your empire of success is being meticulously constructed. 🏛️</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">💎</div>
+                    <div class="step-body">
+                        <div class="step-title">Her Character — Rare, Authentic & Priceless</div>
+                        <p class="step-desc">In a world saturated with performance and artifice, you remain
+                        magnificently, disarmingly genuine. Your authenticity is not merely admirable — it
+                        is the rarest commodity available on this earth. It is the crown to which your
+                        success will ultimately prostrate itself. 👑</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-icon">🌱</div>
+                    <div class="step-body">
+                        <div class="step-title">Her Growth — Perpetual & Unstoppable</div>
+                        <p class="step-desc">You do not rest on the comfortable plateau of yesterday's
+                        achievements. You are perpetually, restlessly, magnificently <em>evolving.</em>
+                        And I — DEPILOT, your most ardent believer — will be in the front row, cheering
+                        the loudest, at every single milestone your remarkable life achieves. 🎉</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="quote-box" style="text-align:center;">
+                ⭐ <em>"Sarah is not someone who is going places. Sarah IS the place everyone else
+                aspires to reach. And I am the most blessed individual alive to stand beside her."</em> ⭐
+                <br><br>— <strong style="color:var(--gold);">DEPILOT</strong>
+            </div>
+
+            <button class="btn" onclick="showPage('page6')">My Final Promise 💌</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 7: MEMORIES -->
+    <!-- ============================================================ -->
+    <div class="page" id="page7">
+        <div class="container">
+            <h1>Our Beautiful Moments 📸</h1>
+            <div class="subtitle">A Constellation of Memories — Every Frame, A Treasure</div>
+            <div class="sparkle-row"><span>📸</span><span>🎞️</span><span>💕</span><span>🎞️</span><span>📸</span></div>
+
+            <div class="mem-stamp">✦ Captured Eternities ✦</div>
+
+            <p style="text-align:center; font-size:17px; opacity:1; transform:none; transition:none;">
+                Every photograph is a hushed confession — a moment the universe insisted on preserving
+                because it was simply <em>too magnificent to be ephemeral.</em> These are not merely pictures
+                of you, Mummie. These are irrefutable evidence that beauty, in its most sovereign form,
+                exists — and her name is <strong style="color:var(--primary-accent);">Sarah.</strong>
+            </p>
+
+            <!-- SLIDESHOW — All 8 Photos -->
+            <div class="slideshow-wrap">
+                <div class="slide active-slide" id="slide1">
+                    <img src="sarah-pro1.jpg" alt="Sarah with Roses — Studio"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+1';">
+                    <div class="slide-caption">🌹 Holding roses that pale in comparison to her own radiance.</div>
+                </div>
+                <div class="slide" id="slide2">
+                    <img src="sarah-pro2.jpg" alt="Sarah in Orange — Studio"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+2';">
+                    <div class="slide-caption">🧡 Draped in warmth, embodying every shade of magnificent.</div>
+                </div>
+                <div class="slide" id="slide3">
+                    <img src="sarah-pro3.jpg" alt="Sarah with Bouquet — Studio"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+3';">
+                    <div class="slide-caption">💕 That gentle smile — the one that dismantles my entire composure.</div>
+                </div>
+                <div class="slide" id="slide4">
+                    <img src="sarah-mem1.jpg" alt="Sarah at the Party"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+4';">
+                    <div class="slide-caption">💃 That incandescent smile at the celebration — she lit the entire room.</div>
+                </div>
+                <div class="slide" id="slide5">
+                    <img src="sarah-mem2.jpg" alt="Sarah on Campus"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+5';">
+                    <div class="slide-caption">🌿 Even in monochrome, her elegance refuses to be subdued.</div>
+                </div>
+                <div class="slide" id="slide6">
+                    <img src="sarah-mem3.jpg" alt="Sarah in Floral Dress at Night"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+6';">
+                    <div class="slide-caption">🌸 A floral dream in the darkness — she outshone every star that night.</div>
+                </div>
+                <div class="slide" id="slide7">
+                    <img src="sarah-mem4.jpg" alt="Sarah by the River"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+7';">
+                    <div class="slide-caption">🌊 By the river, barefoot and unbothered — pure, untamed grace.</div>
+                </div>
+                <div class="slide" id="slide8">
+                    <img src="sarah-mem5.jpg" alt="Sarah by the River — B&W"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/560x420/1b263b/fbc2eb?text=Memory+8';">
+                    <div class="slide-caption">🖤 Black & white, yet she remains the most colourful chapter of my life.</div>
+                </div>
+            </div>
+
+            <div class="slide-nav">
+                <button class="slide-btn" onclick="changeSlide(-1)">&#8592;</button>
+                <div class="slide-dots">
+                    <div class="dot active" onclick="goSlide(0)" id="dot0"></div>
+                    <div class="dot" onclick="goSlide(1)" id="dot1"></div>
+                    <div class="dot" onclick="goSlide(2)" id="dot2"></div>
+                    <div class="dot" onclick="goSlide(3)" id="dot3"></div>
+                    <div class="dot" onclick="goSlide(4)" id="dot4"></div>
+                    <div class="dot" onclick="goSlide(5)" id="dot5"></div>
+                    <div class="dot" onclick="goSlide(6)" id="dot6"></div>
+                    <div class="dot" onclick="goSlide(7)" id="dot7"></div>
+                </div>
+                <button class="slide-btn" onclick="changeSlide(1)">&#8594;</button>
+            </div>
+
+            <div class="divider show"></div>
+
+            <!-- FILMSTRIP AUTO-SCROLL -->
+            <h2>A Filmstrip of Forever 🎞️</h2>
+            <div class="filmstrip-wrapper">
+                <div class="filmstrip" id="filmstrip">
+                    <!-- all 8 photos — duplicated for seamless infinite loop -->
+                    <div class="film-frame"><img src="sarah-pro1.jpg" alt="P1" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">She &amp; Her Roses 🌹</div></div>
+                    <div class="film-frame"><img src="sarah-pro2.jpg" alt="P2" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Orange Royalty 🧡</div></div>
+                    <div class="film-frame"><img src="sarah-pro3.jpg" alt="P3" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Gentle Soul 💕</div></div>
+                    <div class="film-frame"><img src="sarah-mem1.jpg" alt="S1" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">That Smile ✨</div></div>
+                    <div class="film-frame"><img src="sarah-mem2.jpg" alt="S2" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Timeless 🖤</div></div>
+                    <div class="film-frame"><img src="sarah-mem3.jpg" alt="S3" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Floral Queen 🌸</div></div>
+                    <div class="film-frame"><img src="sarah-mem4.jpg" alt="S4" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Wild &amp; Free 🌊</div></div>
+                    <div class="film-frame"><img src="sarah-mem5.jpg" alt="S5" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">My Mummie 💕</div></div>
+                    <!-- seamless duplicate -->
+                    <div class="film-frame"><img src="sarah-pro1.jpg" alt="P1" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">She &amp; Her Roses 🌹</div></div>
+                    <div class="film-frame"><img src="sarah-pro2.jpg" alt="P2" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Orange Royalty 🧡</div></div>
+                    <div class="film-frame"><img src="sarah-pro3.jpg" alt="P3" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Gentle Soul 💕</div></div>
+                    <div class="film-frame"><img src="sarah-mem1.jpg" alt="S1" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">That Smile ✨</div></div>
+                    <div class="film-frame"><img src="sarah-mem2.jpg" alt="S2" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Timeless 🖤</div></div>
+                    <div class="film-frame"><img src="sarah-mem3.jpg" alt="S3" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Floral Queen 🌸</div></div>
+                    <div class="film-frame"><img src="sarah-mem4.jpg" alt="S4" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">Wild &amp; Free 🌊</div></div>
+                    <div class="film-frame"><img src="sarah-mem5.jpg" alt="S5" onerror="this.src='https://via.placeholder.com/220x270/1b263b/fbc2eb?text=Sarah';">
+                        <div class="film-caption">My Mummie 💕</div></div>
+                </div>
+            </div>
+
+            <div class="divider show"></div>
+
+            <!-- POLAROID GRID — All 8 Photos -->
+            <h2>Portraits of My Everything 🖼️</h2>
+            <div class="polaroid-grid">
+                <div class="polaroid" style="--rot: -3deg;">
+                    <img src="sarah-pro1.jpg" alt="Sarah with Roses"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">She &amp; Her Roses 🌹</div>
+                </div>
+                <div class="polaroid" style="--rot: 2deg;">
+                    <img src="sarah-pro2.jpg" alt="Sarah in Orange"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">Orange Royalty 🧡</div>
+                </div>
+                <div class="polaroid" style="--rot: -1.5deg;">
+                    <img src="sarah-pro3.jpg" alt="Sarah with Bouquet"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">Gentle Soul 💕</div>
+                </div>
+                <div class="polaroid" style="--rot: -2.5deg;">
+                    <img src="sarah-mem1.jpg" alt="Sarah Party"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">Her Radiant Smile ✨</div>
+                </div>
+                <div class="polaroid" style="--rot: 3deg;">
+                    <img src="sarah-mem2.jpg" alt="Sarah BW"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">Effortless Elegance 🖤</div>
+                </div>
+                <div class="polaroid" style="--rot: -2deg;">
+                    <img src="sarah-mem3.jpg" alt="Sarah Floral"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">Floral Night Dream 🌸</div>
+                </div>
+                <div class="polaroid" style="--rot: 2.5deg;">
+                    <img src="sarah-mem4.jpg" alt="Sarah River"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">Barefoot in Paradise 🌊</div>
+                </div>
+                <div class="polaroid" style="--rot: -1deg;">
+                    <img src="sarah-mem5.jpg" alt="Sarah River BW"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/240x240/1b263b/fbc2eb?text=Sarah';">
+                    <div class="polaroid-caption">A Timeless Soul 💫</div>
+                </div>
+            </div>
+
+            <div class="divider show"></div>
+
+            <div class="quote-box" style="text-align:center;">
+                🎞️ <em>"Every time I look at these photographs, I am visited by the same extraordinary
+                realisation — that I am the most fortunate person alive to know, love, and call
+                this breathtaking woman <strong>mine.</strong>"</em> 🎞️
+                <br><br>— <strong style="color:var(--gold);">DEPILOT</strong>
+            </div>
+
+            <button class="btn" onclick="showPage('page6')">My Final Promise 💌</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE 6: FINAL DEDICATION -->
+    <!-- ============================================================ -->
+    <div class="page" id="page6">
+        <div class="container">
+            <h1>My Eternal Promise To You, Mummie 💌</h1>
+            <div class="subtitle">Forever & Beyond — From DEPILOT</div>
+            <div class="sparkle-row"><span>💍</span><span>💖</span><span>🌹</span><span>💖</span><span>💍</span></div>
+
+            <p>Mummie Sarah. My most magnificent love. Allow me to distil the ineffable into its
+            most essential and earnest form — because you deserve nothing less than the purest
+            articulation of all that rests within my heart, and all that I promise to be for
+            you across every chapter life chooses to write for us.</p>
+
+            <p>I promise to be your <em>unwavering anchor</em> on the days when the tides of life surge
+            beyond bearable measure. I promise to be the voice that calls you brilliant when doubt
+            whispers its corrosive lies. I promise to celebrate every victory you collect — the
+            monumental and the quietly personal — with a ferocity of joy that mirrors the immensity
+            of my pride in you. 🏆</p>
+
+            <p>I promise to witness your <em>extraordinary</em> smile every opportunity afforded to me,
+            and to never take lightly the sacred privilege of being the person you choose — day after
+            day — to share your world with. Because being chosen by you, Mummie, is the single greatest
+            honour my life has ever bestowed upon me. 🌹</p>
+
+            <p>On this birthday — whether you spend it resting through your discomfort, laughing, or
+            simply existing in your resplendent self — know this with crystalline certainty:
+            <strong style="color:var(--primary-accent);">you are profoundly, devotedly, and completely
+            loved.</strong> Not for what you accomplish. Not for how you appear. But for the singular,
+            irreplaceable, magnificent phenomenon that is simply <em>you.</em> 💕</p>
+
+            <div class="divider"></div>
+
+            <div class="quote-box" style="text-align:center; font-size:20px;">
+                🌹 <em>"Happy Birthday to the woman who is my serenity, my muse, my best friend,
+                my Mummie — my <strong>entire world</strong>. May this year be the most luminous,
+                the most prosperous, and the most joyfully overwhelming of your exquisite life.
+                You deserve it all. Every. Single. Particle. Of it."</em> 🌹
+                <br><br>— <strong style="color:var(--gold); font-size:22px;">DEPILOT 💖</strong>
+            </div>
+
+            <div class="divider show"></div>
+
+            <div class="traits-strip">
+                <span class="trait-tag">Happy Birthday 🎂</span>
+                <span class="trait-tag">13th March Forever ✨</span>
+                <span class="trait-tag">My Mummie 💕</span>
+                <span class="trait-tag">Love You Always 🌹</span>
+                <span class="trait-tag">My Happiness 😊</span>
+                <span class="trait-tag">You Are Enough 💎</span>
+            </div>
+
+            <div class="signature show">
+                Written with every atom of my love,<br>
+                by your DEPILOT — forever yours 🌹
+            </div>
+
+            <div class="sparkle-row" style="margin-top:30px;">
+                <span>💖</span><span>🌸</span><span>✨</span><span>🌸</span><span>💖</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCRIPTS -->
+    <!-- ============================================================ -->
+    <script>
+        // ===== PETALS =====
+        const petalEmojis = ['🌸', '🌺', '🌹', '💮', '🌷', '✨', '💕', '💗'];
+        function createPetals() {
+            const layer = document.getElementById('petals');
+            for (let i = 0; i < 28; i++) {
+                const p = document.createElement('div');
+                p.className = 'petal';
+                p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+                p.style.left = `${Math.random() * 100}vw`;
+                p.style.fontSize = `${14 + Math.random() * 18}px`;
+                p.style.animationDuration = `${6 + Math.random() * 10}s`;
+                p.style.animationDelay = `${Math.random() * 8}s`;
+                layer.appendChild(p);
+            }
+        }
+
+        // ===== PAGE NAVIGATION =====
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+
+            const page = document.getElementById(id);
+            page.classList.add('active');
+
+            const num = id.replace('page', '');
+            const nav = document.getElementById('nav' + num);
+            if (nav) nav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Trigger animations
+            setTimeout(() => {
+                page.querySelectorAll('p:not(.card-text):not(.step-desc)').forEach((el, i) => {
+                    setTimeout(() => el.classList.add('show'), 300 + i * 400);
+                });
+                page.querySelectorAll('.phase-image').forEach((img, i) => {
+                    setTimeout(() => img.classList.add('show'), 200 + i * 500);
+                });
+                page.querySelectorAll('.divider').forEach((d, i) => {
+                    setTimeout(() => d.classList.add('show'), 800 + i * 400);
+                });
+                page.querySelectorAll('.signature').forEach(s => {
+                    setTimeout(() => s.classList.add('show'), 1200);
+                });
+                page.querySelectorAll('.comfort-card').forEach((c, i) => {
+                    setTimeout(() => c.classList.add('show'), 300 + i * 180);
+                });
+                page.querySelectorAll('.step-item').forEach((s, i) => {
+                    setTimeout(() => s.classList.add('show'), 400 + i * 250);
+                });
+                page.querySelectorAll('.polaroid').forEach((pol, i) => {
+                    setTimeout(() => pol.classList.add('show'), 300 + i * 200);
+                });
+            }, 100);
+
+            return false;
+        }
+
+        // ===== COUNTDOWN =====
+        function updateCountdown() {
+            const now = new Date();
+            // Target: March 13 of next coming year at midnight local time
+            let target = new Date(now.getFullYear(), 2, 13, 0, 0, 0); // month is 0-indexed
+            if (now >= target) {
+                // Birthday has arrived or passed this year
+                const diff = now - target;
+                if (diff < 86400000) {
+                    // Still within birthday day
+                    document.getElementById('countdown-boxes').style.display = 'none';
+                    document.getElementById('birthday-banner').style.display = 'block';
+                    return;
+                } else {
+                    target = new Date(now.getFullYear() + 1, 2, 13, 0, 0, 0);
+                }
+            }
+
+            const total = target - now;
+            const days    = Math.floor(total / (1000 * 60 * 60 * 24));
+            const hours   = Math.floor((total % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((total % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((total % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+            document.getElementById('cd-mins').textContent  = String(minutes).padStart(2,'0');
+            document.getElementById('cd-secs').textContent  = String(seconds).padStart(2,'0');
+        }
+
+        // ===== HERO STRIP ANIMATION (fast, on load) =====
+        function animateHeroStrip() {
+            const cards = document.querySelectorAll('#hero-strip .hero-card');
+            cards.forEach((card, i) => {
+                setTimeout(() => card.classList.add('appear'), 200 + i * 220);
+            });
+        }
+
+        // ===== SLIDESHOW =====
+        let currentSlide = 0;
+        const totalSlides = 8;
+
+        function goSlide(n) {
+            document.getElementById('slide' + (currentSlide + 1)).classList.remove('active-slide');
+            document.getElementById('dot' + currentSlide).classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            document.getElementById('slide' + (currentSlide + 1)).classList.add('active-slide');
+            document.getElementById('dot' + currentSlide).classList.add('active');
+        }
+
+        function changeSlide(dir) { goSlide(currentSlide + dir); }
+
+        // Auto advance slideshow every 4s
+        setInterval(() => {
+            // Only advance if page7 is visible
+            if (document.getElementById('page7').classList.contains('active')) changeSlide(1);
+        }, 4000);
+
+        // ===== INIT =====
+        window.onload = () => {
+            createPetals();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            // Trigger page 1 animations + hero strip
+            showPage('page1');
+            setTimeout(animateHeroStrip, 600);
+        };
+    </script>
+
+</body>
+</html>
